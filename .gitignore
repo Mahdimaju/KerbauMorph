@@ -1,0 +1,44 @@
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+
+# Local Database & Runtime Uploads
+*.db
+*.sqlite
+*.sqlite3
+web_app/backend/uploads/*
+!web_app/backend/uploads/.gitkeep
+
+# Raw Datasets, Archives & Heavy Redundant Research Artifacts
+dataset_kerbau_rawa_curated/
+*.zip
+hasil_eksperimen_jurnal_v2/models/
+hasil_eksperimen_jurnal_v2/figures/
+
+# Optional Large Local Weights (downloaded at runtime if needed)
+web_app/backend/models_store/yolov8*.pt
+
+# Node.js / Next.js (Phase 2+)
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

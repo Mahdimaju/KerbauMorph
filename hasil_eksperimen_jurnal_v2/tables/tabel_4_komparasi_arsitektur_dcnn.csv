@@ -1,0 +1,5 @@
+Arsitektur DCNN,Accuracy (%),Macro-F1 (%),Weighted-F1 (%),Macro-Precision (%),Macro-Recall (%),Macro ROC-AUC,Std Fold F1 (%),Parameter (Juta),Inferensi (ms/img),Waktu Latih 5-Fold (dtk)
+DenseNet121,92.58,92.09,92.6,92.51,91.78,0.9831,1.46,6.96,17.34,166.5
+EfficientNet_B0,92.58,92.05,92.61,91.97,92.18,0.9845,3.06,4.01,8.99,154.3
+ResNet50,90.23,88.97,90.22,90.27,88.0,0.9806,3.73,23.52,6.79,147.9
+Baseline_CustomDCNN,77.73,75.87,78.37,75.14,78.83,0.9222,6.48,0.39,0.75,113.4

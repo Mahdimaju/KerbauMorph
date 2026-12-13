@@ -1,0 +1,8 @@
+,precision,recall,f1-score,support
+clear_small_group,0.8864,0.9512,0.9176,82.0
+herd_wide,0.9545,0.9211,0.9375,114.0
+occluded_fence,0.9667,0.9062,0.9355,32.0
+closeup_partial,0.8929,0.8929,0.8929,28.0
+accuracy,0.9258,0.9258,0.9258,0.9258
+macro avg,0.9251,0.9178,0.9209,256.0
+weighted avg,0.9275,0.9258,0.926,256.0

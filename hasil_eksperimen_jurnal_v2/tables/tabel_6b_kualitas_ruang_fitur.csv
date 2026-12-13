@@ -1,0 +1,4 @@
+Ruang Fitur,Silhouette Score (↑ lebih baik),Davies-Bouldin Index (↓ lebih baik),Calinski-Harabasz Index (↑ lebih baik)
+AnatGeom_Only,0.05,3.7138,15.74
+DeepCNN_Only,0.0804,3.0411,13.44
+Hybrid_Fusion_Proposed,0.057,3.2486,15.82

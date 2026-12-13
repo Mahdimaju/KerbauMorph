@@ -1,0 +1,8 @@
+Parameter Anatomis (Scale-Invariant),Kolom,N Instans,Mean,Std,Median,IQR,Rentang Referensi Biologis
+Panjang Badan / Tinggi Pundak (BL/WH),BL_to_WH_ratio,891,1.7695,1.401,1.3826,1.1366,1.00 – 1.20 (Tampak Samping)
+Tinggi Pinggul / Tinggi Pundak (HH/WH),HH_to_WH_ratio,891,1.1425,0.6596,1.0,0.543,0.96 – 1.05 (Tampak Samping)
+Kedalaman Dada / Tinggi Pundak (CD/WH),CD_to_WH_ratio,891,0.8949,0.3187,0.9483,0.3416,0.48 – 0.62 (Pendekatan 2D CC)
+Estimasi Lingkar Dada / Tinggi Pundak (CC_proxy/WH),CC_proxy_to_WH_ratio,891,2.2845,0.8136,2.4207,0.872,1.30 – 1.65 (Elips Ramanujan)
+Lebar Tulang Kering / Tinggi Pundak (CBW/WH),CBW_to_WH_ratio,891,0.3082,0.2427,0.2444,0.2484,0.06 – 0.14 (Pendekatan 2D CBC)
+Estimasi Lingkar Tulang Kering / WH (CBC_proxy/WH),CBC_proxy_to_WH_ratio,891,0.9684,0.7624,0.7679,0.7805,0.18 – 0.42 (Pendekatan Silinder)
+Lebar Dada / Lebar Pinggul (CW/HW — Tampak Atas),CW_to_HW_ratio,18,0.7597,0.148,0.7407,0.233,0.65 – 0.90 (Tampak Atas)

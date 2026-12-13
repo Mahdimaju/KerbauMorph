@@ -1,0 +1,7 @@
+Tugas Evaluasi,Representasi Fitur,Accuracy (%),Macro-F1 (%),F1-Positif (%),ROC-AUC
+Kelayakan Morfometrik (Layak vs Tidak),AnatGeom_Only,82.42,79.61,72.05,0.8841
+Kelayakan Morfometrik (Layak vs Tidak),DeepCNN_Only,91.8,90.73,87.57,0.9759
+Kelayakan Morfometrik (Layak vs Tidak),Hybrid_Fusion_Proposed,91.8,90.55,87.12,0.9604
+Struktur Usia Morfologis (Ada Pedet vs Dewasa),AnatGeom_Only,82.03,78.48,69.74,0.8857
+Struktur Usia Morfologis (Ada Pedet vs Dewasa),DeepCNN_Only,83.2,80.39,72.96,0.8953
+Struktur Usia Morfologis (Ada Pedet vs Dewasa),Hybrid_Fusion_Proposed,83.2,79.96,71.9,0.9137

@@ -1,0 +1,5 @@
+view_category,n_images,det_rate_pct,avg_instances,avg_confidence,avg_untruncated,total_lateral_valid
+clear_small_group,82,100.0,6.37,0.8972,5.4,123
+herd_wide,114,99.1,18.02,0.8465,15.9,543
+occluded_fence,32,100.0,12.53,0.8707,11.53,151
+closeup_partial,28,100.0,7.39,0.843,5.11,74

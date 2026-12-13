@@ -1,0 +1,7 @@
+Fitur,Median Clear,Median Occluded,Mann-Whitney U,p-value,Signifikan (p<0.05)
+BL_to_WH_ratio,0.6835,0.9552,77805.0,2.2424e-11,Ya
+HH_to_WH_ratio,0.9771,1.0141,90888.0,6.0226e-04,Ya
+CD_to_WH_ratio,0.8411,0.9828,79568.0,4.0596e-10,Ya
+solidity,0.7833,0.8519,71093.5,6.2171e-17,Ya
+compactness,0.3465,0.5,65132.0,7.1361e-23,Ya
+det_confidence,0.9454,0.9045,118893.0,3.9282e-04,Ya

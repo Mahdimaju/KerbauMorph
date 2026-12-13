@@ -151,3 +151,124 @@ class AnalyzeResponse(BaseModel):
     screening: ScreeningResult
     calibration: CalibrationResult
     instances: List[InstanceResult]
+
+
+# === Phase 3: Persistence, History, Profiles, Reports ===
+
+
+class BuffaloInfo(BaseModel):
+    id: int
+    buffalo_code: str
+    name: Optional[str] = None
+    age_group: Literal["calf", "juvenile", "adult", "unknown"] = "adult"
+    sex: Literal["male", "female", "unknown"] = "unknown"
+    farm_location: Optional[str] = None
+    created_at: str
+
+
+class MeasurementMetricPayload(BaseModel):
+    instance_index: int = 1
+    det_confidence: float = 0.0
+
+    wh_px: Optional[float] = None
+    hh_px: Optional[float] = None
+    bl_px: Optional[float] = None
+    cd_px: Optional[float] = None
+    cc_proxy_px: Optional[float] = None
+    cbw_px: Optional[float] = None
+    cbc_proxy_px: Optional[float] = None
+    cw_px: Optional[float] = None
+    hw_px: Optional[float] = None
+
+    wh_cm: Optional[float] = None
+    hh_cm: Optional[float] = None
+    bl_cm: Optional[float] = None
+    cd_cm: Optional[float] = None
+    cc_proxy_cm: Optional[float] = None
+    cbw_cm: Optional[float] = None
+    cbc_proxy_cm: Optional[float] = None
+    cw_cm: Optional[float] = None
+    hw_cm: Optional[float] = None
+
+    bl_to_wh: Optional[float] = None
+    hh_to_wh: Optional[float] = None
+    cd_to_wh: Optional[float] = None
+    cc_proxy_to_wh: Optional[float] = None
+    cbw_to_wh: Optional[float] = None
+    cbc_proxy_to_wh: Optional[float] = None
+    cw_to_hw: Optional[float] = None
+
+    estimated_weight_kg: Optional[float] = None
+    solidity: Optional[float] = None
+    compactness: Optional[float] = None
+    elongation_ratio: Optional[float] = None
+    eccentricity: Optional[float] = None
+    dorsal_curvature_idx: Optional[float] = None
+    geometric_json: Optional[str] = None
+    landmarks_json: Optional[str] = None
+
+
+class CreateMeasurementInput(BaseModel):
+    buffalo_code: Optional[str] = None
+    buffalo_name: Optional[str] = None
+    age_group: Literal["calf", "juvenile", "adult", "unknown"] = "adult"
+    sex: Literal["male", "female", "unknown"] = "unknown"
+    farm_location: Optional[str] = None
+    captured_at: Optional[str] = None
+    view_mode: Literal["lateral", "dorsal"] = "lateral"
+    facing_dir: Optional[Literal["left", "right"]] = None
+    screening_category: str = "unavailable"
+    screening_confidence: float = 0.0
+    suitability_status: Literal["suitable", "warning", "not_recommended", "unavailable"] = "unavailable"
+    calibration_method: Literal["none", "manual_2click", "aruco"] = "none"
+    reference_cm: Optional[float] = None
+    scale_cm_per_px: Optional[float] = None
+    was_manually_adjusted: bool = False
+    notes: Optional[str] = None
+    metrics: MeasurementMetricPayload
+
+
+class MeasurementRecord(BaseModel):
+    id: int
+    buffalo: Optional[BuffaloInfo] = None
+    captured_at: str
+    image_url: Optional[str] = None
+    annotated_image_url: Optional[str] = None
+    view_mode: str
+    facing_dir: Optional[str] = None
+    screening_category: str
+    screening_confidence: float
+    suitability_status: str
+    calibration_method: str
+    reference_cm: Optional[float] = None
+    scale_cm_per_px: Optional[float] = None
+    was_manually_adjusted: bool
+    notes: Optional[str] = None
+    created_at: str
+    metrics: Optional[MeasurementMetricPayload] = None
+
+
+class PaginationMeta(BaseModel):
+    page: int
+    page_size: int
+    total_items: int
+    total_pages: int
+
+
+class HistorySummary(BaseModel):
+    total_measurements: int
+    total_buffaloes: int
+    avg_bl_to_wh: Optional[float] = None
+    avg_wh_cm: Optional[float] = None
+
+
+class MeasurementListResponse(BaseModel):
+    items: List[MeasurementRecord]
+    pagination: PaginationMeta
+    summary: HistorySummary
+
+
+class BuffaloProfileResponse(BaseModel):
+    buffalo: BuffaloInfo
+    session_count: int
+    measurements: List[MeasurementRecord]

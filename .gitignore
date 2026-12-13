@@ -33,6 +33,8 @@ web_app/backend/models_store/yolov8*.pt
 node_modules/
 .next/
 out/
+*.tsbuildinfo
+next-env.d.ts
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*

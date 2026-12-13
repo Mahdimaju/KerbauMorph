@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  /* === LAYER 1: PRIMITIVES === */
+  --km-neutral-0: #FFFFFF;
+  --km-neutral-50: #F3F6F5;
+  --km-neutral-100: #E8EEEC;
+  --km-neutral-200: #C5D1CD;
+  --km-neutral-500: #647570;
+  --km-neutral-700: #445450;
+  --km-neutral-900: #111C19;
+  --km-stage-950: #131918;
+  --km-halo-950: #0A0F0E;
+  --km-stage-text: #EDF2F0;
+  --km-stage-muted: #A7B8B3;
+
+  --km-rawa-100: #DEF0EC;
+  --km-rawa-700: #145C4F;
+  --km-rawa-800: #0E443A;
+
+  --km-slate-100: #E3EDF4;
+  --km-slate-700: #284B63;
+
+  --km-ochre-100: #FEF3C7;
+  --km-ochre-500: #D97706;
+  --km-ochre-700: #9A4407;
+  --km-ochre-800: #8A3F06;
+
+  --km-danger-100: #FEE8E8;
+  --km-danger-700: #9F1D1D;
+  --km-danger-800: #7F1616;
+
+  /* === LAYER 2: SEMANTIC === */
+  --bg-page: var(--km-neutral-50);
+  --bg-surface: var(--km-neutral-0);
+  --bg-subtle: var(--km-neutral-100);
+  --bg-canvas-stage: var(--km-stage-950);
+
+  --text-primary: var(--km-neutral-900);
+  --text-secondary: var(--km-neutral-700);
+  --text-on-brand: var(--km-neutral-0);
+  --text-on-stage: var(--km-stage-text);
+  --text-on-stage-muted: var(--km-stage-muted);
+
+  --border-subtle: var(--km-neutral-200);
+  --border-control: var(--km-neutral-500);
+
+  --brand-primary: var(--km-rawa-700);
+  --brand-primary-hover: var(--km-rawa-800);
+  --brand-primary-tint: var(--km-rawa-100);
+
+  --brand-secondary: var(--km-slate-700);
+  --brand-secondary-tint: var(--km-slate-100);
+
+  --accent-calib: var(--km-ochre-700);
+  --accent-calib-hover: var(--km-ochre-800);
+  --accent-calib-tint: var(--km-ochre-100);
+
+  --status-suitable-bg: var(--km-rawa-100);
+  --status-suitable-fg: var(--km-rawa-700);
+  --status-warning-bg: var(--km-ochre-100);
+  --status-warning-fg: var(--km-ochre-800);
+  --status-danger-bg: var(--km-danger-100);
+  --status-danger-fg: var(--km-danger-700);
+
+  --focus-ring-light: var(--km-rawa-700);
+  --focus-ring-dark: #38BDF8;
+
+  /* === LAYER 3: COMPONENT & CANVAS === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-popover: 0 6px 20px rgba(17, 28, 25, 0.14);
+
+  --header-height: 56px;
+  --mobile-nav-height: 64px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+  }
+
+  /* Base pointer affordance for all enabled controls (R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast visible keyboard focus (R-32) */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-light);
+    outline-offset: 2px;
+  }
+
+  .canvas-stage :focus-visible {
+    outline-color: var(--focus-ring-dark);
+  }
+}
+
+.num-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle calibrated tick-scale identity motif used exclusively on ruler/scale strips */
+.tick-scale-strip {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(167, 184, 179, 0.35) 0,
+    rgba(167, 184, 179, 0.35) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
